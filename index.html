@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmólisis — κοσμόλυσις</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <main class="hero">
+    <div class="greek-seal" aria-hidden="true">κοσμόλυσις</div>
+    <h1 class="title-main">Cosmólisis</h1>
+
+    <p class="etymology">
+      Del griego <em>kósmos</em> («orden, universo») y <em>lýsis</em> («desatar, descomponer»).<br />
+      <strong>Desarmar el universo en capas</strong> para comprenderlo desde el pensamiento humano.
+    </p>
+
+    <button class="depth-trigger" id="toggle-depth" type="button" aria-expanded="false" aria-controls="depth-note">
+      Abrir capa de contexto
+    </button>
+
+    <section class="depth-panel" id="depth-note" aria-label="Contexto del proyecto">
+      <p>
+        Este espacio reúne ideas propias entrelazadas entre física, cuántica, tecnología, filosofía y metafísica.
+        La superficie invita a intuir y conectar; cada clic permite bajar a un nivel mayor de desarrollo y archivo.
+      </p>
+    </section>
+  </main>
+
+  <script src="js/canvas.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

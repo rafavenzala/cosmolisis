@@ -1,0 +1,152 @@
+:root {
+  --bg-deep: #090b10;
+  --bg-glow: #141926;
+  --text-main: #e6e8ed;
+  --text-muted: #8b93a6;
+  --accent: #5e8cae;
+  --border-subtle: rgba(230, 232, 237, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Fondo en Canvas a pantalla completa */
+#cosmos-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Viñeta radial sutil para dar profundidad óptica */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(20, 25, 38, 0.25) 0%,
+    rgba(9, 11, 16, 0.88) 100%
+  );
+}
+
+/* Contenido principal de la portada */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+.greek-seal {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  letter-spacing: 0.35em;
+  color: var(--text-muted);
+  opacity: 0.65;
+  margin-bottom: 0.5rem;
+  user-select: none;
+}
+
+.title-main {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3rem, 8vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  color: var(--text-main);
+  margin-bottom: 1.75rem;
+}
+
+.etymology {
+  max-width: 620px;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 2.25rem;
+}
+
+.etymology strong {
+  color: var(--text-main);
+  font-weight: 400;
+}
+
+.etymology em {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.08rem;
+  color: var(--accent);
+}
+
+/* Botón discreto para probar el primer nivel de profundidad */
+.depth-trigger {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.depth-trigger:hover {
+  border-color: var(--accent);
+  background-color: rgba(94, 140, 174, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Panel desplegable de profundidad a demanda */
+.depth-panel {
+  max-width: 640px;
+  margin-top: 1.75rem;
+  padding: 1.5rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(18, 22, 32, 0.72);
+  backdrop-filter: blur(8px);
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  display: none;
+}
+
+.depth-panel.is-open {
+  display: block;
+  animation: fadeSlide 0.35s ease forwards;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

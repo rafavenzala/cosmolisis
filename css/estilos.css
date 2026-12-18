@@ -361,6 +361,89 @@ body {
   font-style: italic;
 }
 
+.deep-actions {
+  margin-top: 1.5rem;
+}
+
+/* Visor modal (Nivel 3) para el documento completo de TOEFD */
+.doc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.doc-modal[hidden] {
+  display: none;
+}
+
+.doc-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 11, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.doc-modal-panel {
+  position: relative;
+  z-index: 1;
+  width: min(820px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: #0f131d;
+  border: 1px solid rgba(94, 140, 174, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  animation: fadeSlide 0.25s ease forwards;
+}
+
+.doc-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid rgba(230, 232, 237, 0.08);
+  background: rgba(16, 21, 31, 0.9);
+}
+
+.doc-modal-header h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-weight: 400;
+  color: var(--text-main);
+  margin: 0.2rem 0 0.35rem;
+}
+
+.doc-modal-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.doc-modal-body {
+  padding: 1.65rem 1.75rem 2.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.doc-modal-body h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
 @media (max-width: 600px) {
   .node-header {
     flex-direction: column;
@@ -371,5 +454,9 @@ body {
   .depth-trigger {
     width: 100%;
     text-align: center;
+  }
+
+  .doc-modal-header {
+    flex-direction: column;
   }
 }

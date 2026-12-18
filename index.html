@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cosmólisis — κοσμόλυσις</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%235e8cae' stroke-width='2'/><circle cx='16' cy='16' r='3' fill='%23e6e8ed'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -32,7 +33,71 @@
         La superficie invita a intuir y conectar; cada clic permite bajar a un nivel mayor de desarrollo y archivo.
       </p>
     </section>
+
+    <a href="#nodos" class="scroll-cue" aria-label="Bajar a los nodos conceptuales">
+      <span>Explorar nodos</span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
   </main>
+
+  <!-- Sección de nodos interactivos -->
+  <section class="nodes-section" id="nodos" aria-label="Nodos conceptuales">
+    <article class="node-card">
+      <div class="node-header">
+        <span class="node-tag">Tecnología · Física Cuántica</span>
+        <span class="node-index">NODO 01</span>
+      </div>
+
+      <h2 class="node-title">El chip cuántico</h2>
+      <p class="node-summary">
+        A diferencia del silicio clásico que opera con estados binarios definidos (0 o 1), un procesador cuántico
+        manipula <strong>cúbits</strong> capaces de habitar múltiples estados a la vez hasta el instante de la medición.
+      </p>
+
+      <div class="node-highlights">
+        <div>
+          <span class="highlight-label">Potencial</span>
+          <p>Simulación molecular, nuevos materiales y optimización de sistemas complejos.</p>
+        </div>
+        <div>
+          <span class="highlight-label">Repercusión</span>
+          <p>Redefine la frontera entre lo computable y lo que hasta ahora solo podíamos intuir.</p>
+        </div>
+      </div>
+
+      <button class="depth-trigger node-toggle" type="button" aria-expanded="false" aria-controls="node-quantum-deep">
+        Explorar capa avanzada
+      </button>
+
+      <!-- Capa profunda a demanda -->
+      <div class="node-deep-layer" id="node-quantum-deep">
+        <div class="deep-divider"></div>
+        <h3>Mecanismo y lectura en profundidad</h3>
+        <p>
+          La ventaja cuántica no nace de «ir más rápido» en línea recta, sino de navegar un espacio de
+          probabilidades mediante tres pilares físicos:
+        </p>
+        <ul class="deep-list">
+          <li>
+            <strong>Superposición:</strong> el cúbit no es 0 ni 1, sino una función de onda con amplitudes de probabilidad
+            que interfieren entre sí como ondas en un estanque.
+          </li>
+          <li>
+            <strong>Entrelazamiento:</strong> dos o más cúbits comparten un único estado cuántico; medir uno condiciona
+            instantáneamente la correlación del resto, sin importar la distancia.
+          </li>
+          <li>
+            <strong>Decoherencia y observación:</strong> el entorno térmico o electromagnético actúa como un observador
+            constante que colapsa la superposición. Por eso estos chips operan cerca del cero absoluto.
+          </li>
+        </ul>
+        <p class="deep-note">
+          <em>Lectura filosófica:</em> en el chip cuántico, calcular significa sostener la incertidumbre el tiempo
+          suficiente para que la respuesta correcta emerja por interferencia constructiva antes del colapso.
+        </p>
+      </div>
+    </article>
+  </section>
 
   <script src="js/canvas.js" defer></script>
   <script src="js/app.js" defer></script>

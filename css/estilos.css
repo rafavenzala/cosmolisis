@@ -13,6 +13,10 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   width: 100%;
@@ -99,7 +103,7 @@ body {
   color: var(--accent);
 }
 
-/* Botón discreto para probar el primer nivel de profundidad */
+/* Botón discreto para abrir capas de profundidad */
 .depth-trigger {
   background: transparent;
   color: var(--text-main);
@@ -120,7 +124,7 @@ body {
   transform: translateY(-1px);
 }
 
-/* Panel desplegable de profundidad a demanda */
+/* Panel desplegable de contexto en la portada */
 .depth-panel {
   max-width: 640px;
   margin-top: 1.75rem;
@@ -149,4 +153,172 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Indicador sutil para bajar a los nodos */
+.scroll-cue {
+  margin-top: 3.5rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.scroll-cue:hover {
+  opacity: 1;
+  color: var(--accent);
+  transform: translateY(3px);
+}
+
+.scroll-cue .arrow {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Sección de nodos */
+.nodes-section {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+}
+
+.node-card {
+  background: rgba(14, 18, 26, 0.78);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 2.25rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.3s ease;
+}
+
+.node-card:hover {
+  border-color: rgba(94, 140, 174, 0.38);
+}
+
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.node-index {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.node-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.node-summary {
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.node-summary strong {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.node-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  background: rgba(9, 11, 16, 0.45);
+  border-radius: 8px;
+  border: 1px solid rgba(230, 232, 237, 0.06);
+}
+
+.highlight-label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.node-highlights p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Capa profunda desplegable del nodo */
+.node-deep-layer {
+  display: none;
+  margin-top: 1.75rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.node-deep-layer.is-open {
+  display: block;
+  animation: fadeSlide 0.35s ease forwards;
+}
+
+.deep-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  margin-bottom: 1.5rem;
+  opacity: 0.5;
+}
+
+.node-deep-layer h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+}
+
+.deep-list {
+  margin: 1rem 0 1.25rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.deep-list strong {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.deep-note {
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--text-main);
+  opacity: 0.9;
+}
+
+.deep-note em {
+  color: var(--accent);
+  font-style: italic;
 }

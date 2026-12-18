@@ -25,27 +25,47 @@ nodeToggles.forEach((button) => {
   });
 });
 
-// Visor modal (Nivel 3) para leer la TOEFD completa
-const openToefdBtn = document.getElementById('open-toefd-modal');
-const toefdModal = document.getElementById('toefd-modal');
+// Visores modales (Nivel 3) para leer cada teoría completa por separado
+const modalConfigs = [
+  { buttonId: 'open-toefd-1-modal', modalId: 'toefd-1-modal' },
+  { buttonId: 'open-toefd-2-modal', modalId: 'toefd-2-modal' }
+];
 
-if (openToefdBtn && toefdModal) {
-  const closeTargets = toefdModal.querySelectorAll('[data-close-modal]');
+let activeModalState = null;
+
+modalConfigs.forEach(({ buttonId, modalId }) => {
+  const triggerBtn = document.getElementById(buttonId);
+  const modalEl = document.getElementById(modalId);
+  if (!triggerBtn || !modalEl) return;
+
+  const closeTargets = modalEl.querySelectorAll('[data-close-modal]');
 
   const openModal = () => {
-    toefdModal.hidden = false;
+    if (activeModalState && activeModalState.modalEl !== modalEl) {
+      activeModalState.closeModal(false);
+    }
+    modalEl.hidden = false;
     document.body.style.overflow = 'hidden';
+    activeModalState = { modalEl, triggerBtn, closeModal };
   };
 
-  const closeModal = () => {
-    toefdModal.hidden = true;
+  const closeModal = (restoreFocus = true) => {
+    modalEl.hidden = true;
     document.body.style.overflow = '';
-    openToefdBtn.focus();
+    if (activeModalState && activeModalState.modalEl === modalEl) {
+      activeModalState = null;
+    }
+    if (restoreFocus) {
+      triggerBtn.focus();
+    }
   };
 
-  openToefdBtn.addEventListener('click', openModal);
-  closeTargets.forEach((el) => el.addEventListener('click', closeModal));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !toefdModal.hidden) closeModal();
-  });
-}
+  triggerBtn.addEventListener('click', openModal);
+  closeTargets.forEach((el) => el.addEventListener('click', () => closeModal(true)));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && activeModalState && !activeModalState.modalEl.hidden) {
+    activeModalState.closeModal(true);
+  }
+});
